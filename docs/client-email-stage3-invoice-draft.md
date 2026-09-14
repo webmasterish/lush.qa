@@ -1,6 +1,6 @@
 # Stage 3 invoice email
 
-**Status: SENT 2026-08-30** by Bassam, with the LUSHQA-0004 PDF attached and the Stripe card link live in the body. Kept as the record. Do not resend.
+**Status: SENT 2026-08-30** by Bassam, with the LUSHQA-0004 PDF attached and the Stripe card link live in the body. **PAID 2026-09-02.** Kept as the record. Do not resend.
 
 The Stripe invoice was issued as LUSHQA-0004 ($675, referencing LUSHQA-0001) and the PDF saved to `../invoices/DotAim_Invoice_LUSHQA-0004.pdf`. The hosted card link went in the body: Stage 2 was paid the day after Dee received that link, on her own card, so the link matters more than the attachment.
 

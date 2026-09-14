@@ -131,9 +131,9 @@ Per the agreed 50/25/25 schedule in the context document.
 |---|---|---|---|
 | Stage 1 | Deposit to begin | $1,350 | Paid |
 | Stage 2 | On completion of data migration and store setup | $675 | **Paid 2026-08-24** (LUSHQA-0003) |
-| **Stage 3** | **On launch** | **$675** | **Invoiced and sent 2026-08-30** (LUSHQA-0004). Awaiting payment |
+| **Stage 3** | **On launch** | **$675** | **Invoiced and sent 2026-08-30** (LUSHQA-0004). **Paid 2026-09-02** |
 
-**Both later stages are settled or sent.** Stage 2's trigger was data migration and store setup, met 2026-08-08; it was invoiced 08-09, resent on request 08-23 and paid 08-24. Stage 3's trigger is launch, met 2026-08-27, invoiced and sent 08-30 alongside the completion report.
+**All three stages are paid; the project is settled in full.** Stage 2's trigger was data migration and store setup, met 2026-08-08; it was invoiced 08-09, resent on request 08-23 and paid 08-24. Stage 3's trigger was launch, met 2026-08-27, invoiced and sent 08-30 alongside the completion report, and paid 09-02. **No money is outstanding, so nothing in the close-out sequence is waiting on payment.**
 
 **What makes these get paid, worth repeating on the next project:** the invoice goes as its own message rather than inside the report, so good news is not delivered attached to a bill; it goes to Dee with Mario and Jeffrey copied; and the hosted Stripe card link sits in the body, not just in the attached PDF. Stage 2 was paid the day after Dee received that link, on her own card.
 

@@ -80,7 +80,7 @@ Al Mana is a major Qatari conglomerate (55+ companies, operations across 8 count
 |---|---|---|---|
 | Stage 1 | Deposit to begin | $1,350 | **PAID** (Stripe fee $59.70) |
 | Stage 2 | On completion of data migration & store setup | $675 | **PAID 2026-08-24** by Dee on her own card, the day after she asked for the invoice to be resent |
-| Stage 3 | On launch | $675 | **Invoiced and sent 2026-08-30** as LUSHQA-0004, with the completion report the same day. Trigger was the 2026-08-27 launch |
+| Stage 3 | On launch | $675 | **Invoiced and sent 2026-08-30** as LUSHQA-0004, with the completion report the same day. Trigger was the 2026-08-27 launch. **Paid 2026-09-02.** The project is paid in full |
 
 ### Third-party costs (billed directly to Lush Qatar via Shopify — NOT through DotAim)
 - **Shopify Grow Plan:** ~$54/month annual ($648/yr) or $72/month monthly — MENA regional pricing (NOT the US rate of $79/$105).
@@ -95,7 +95,8 @@ Al Mana is a major Qatari conglomerate (55+ companies, operations across 8 count
 - **LUSHQA-0002** — Stripe deposit invoice ($1,350). **PAID.**
 - Stripe sequence continues: 0003 (Stage 2), 0004 (Stage 3), each referencing LUSHQA-0001.
 - **LUSHQA-0003** — Stripe Stage 2 invoice ($675). Sent 2026-08-09, resent on request 2026-08-23, **paid 2026-08-24**.
-- **LUSHQA-0004** — Stripe Stage 3 invoice ($675), the final one. Sent 2026-08-30 to Dee, cc Mario and Jeffrey, PDF attached and hosted card link inline. Email recorded at `docs/client-email-stage3-invoice-draft.md`.
+- **LUSHQA-0004** — Stripe Stage 3 invoice ($675), the final one. Sent 2026-08-30 to Dee, cc Mario and Jeffrey, PDF attached and hosted card link inline. **Paid 2026-09-02**, three days later, on Dee's own card via the hosted link, exactly as Stage 2 had gone. Bassam confirmed receipt to the same list the same day and Dee acknowledged. Email recorded at `docs/client-email-stage3-invoice-draft.md`.
+- **All three stages are paid. $2,700 received in full; nothing is outstanding.**
 - **What actually gets these paid:** the hosted Stripe card link in the body, to Dee, with Mario and Jeffrey copied. Stage 2 was paid the day after she received it.
 - Stripe and Payoneer are both under **DotAim LLC**. Payoneer payment links aren't available in DotAim's region; payment is collected via Stripe hosted card links (link emailed manually rather than sent from the Stripe dashboard).
 
