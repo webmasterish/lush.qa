@@ -227,6 +227,10 @@ readable cold, weeks later, by someone who wasn't here.
 - **Commit:** `<sha>` `type(scope): summary`  (or "not committed — <reason>")
 - **Pushed:** yes / no / FAILED — <error>
 
+## Saved to memory / docs
+- `memory/<file>.md` — one line on what it records.
+- `docs/<file>.md` — section updated.
+
 ## Open / deferred
 - What's unfinished, and why it was left. Include anything left with the client.
 
@@ -240,10 +244,6 @@ readable cold, weeks later, by someone who wasn't here.
 - Payment stage: 50/25/25, and which stages are invoiced and paid.
 - Drop this section once handover is complete.
 
-## Saved to memory / docs
-- `memory/<file>.md` — one line on what it records.
-- `docs/<file>.md` — section updated.
-
 ## Pick up from here
 
 ​```
@@ -254,6 +254,9 @@ to Claude, not a description of the past.>
 ```
 
 Omit any section that would be empty — an empty "Open / deferred" is noise.
+**Keep this order.** Bassam copies everything from "Open / deferred" to the end into his
+notes, so that tail must stay contiguous and hold only forward-looking sections; anything
+that records what this session did goes above it.
 **No markdown blockquotes** anywhere (the `▎` gutter breaks copy-paste); copyable content
 goes in code blocks.
 
