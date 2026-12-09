@@ -31,6 +31,7 @@ Companion docs in `docs/`:
 ```
 repo/
 ├── .claude/CLAUDE.md
+├── bhs/                               BHS Qatar prospect (Al Mana brand), parked here until it gets its own project
 ├── docs/                              project context + specs (above)
 ├── shopify/
 │   ├── migration_from_woocommerce/    migration scripts (+ .env.example)
