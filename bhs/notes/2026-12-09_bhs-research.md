@@ -4,7 +4,8 @@
 
 - 2026-12-07: Oksana Ammar (General Manager, Al Mana Fashion Group) emailed Sibin: "Please present for me Shopify platform and let us start with bhs".
 - 2026-12-09: Sibin forwarded it to Bassam (cc Oksana, Jaya Krishnan), first suggesting the 2nd week of January 2027, then asking for "next week, say by Monday".
-- Reply sent 2026-12-09 (thread "RE: Online shop"), proposing Mon 14 Dec, 4:00 PM Doha / 3:00 PM Beirut, Google Meet, about 1 hour. It asks who is attending, what they want to see, and whether BHS sells online today.
+- Reply sent 2026-12-09 (thread "RE: Online shop"), proposing Mon 14 Dec, 4:00 PM Doha. On 2026-12-10 Sibin moved it to **3:00 PM Doha (2:00 PM Beirut)** and asked for an invite to everyone on the thread (Sibin, Oksana, Jaya). Format: Google Meet, about 1 hour. It asks who is attending, what they want to see, and whether BHS sells online today.
+- 2026-12-10: Bassam sent the calendar invite (Mon 14 Dec, 3:00-4:00 PM Doha, Google Meet https://meet.google.com/ifr-kikn-yhr) to Sibin, Oksana and Jaya, and confirmed on the thread with the Meet link.
 - Oksana's LinkedIn: https://www.linkedin.com/in/oksana-ammar-b5314747/ (screenshots in `bhs/__/`). Headline: "General manager t Al Mana Group", Doha. 27 years at Al Mana. Operations Manager since Jan 2010, "overseeing the day-to-day operations and performance of diverse retail brands across Qatar, Kuwait and Oman". Before that: Diesel Buyer, Mango Brand Manager and Shop Manager, Zara Assistant Manager (from 1999). She is retail-operations minded, not technical, so pitch operations, not tech.
 - "Let us start with bhs" suggests other Al Mana brands may follow.
 
