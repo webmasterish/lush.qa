@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BHS Qatar Online: a Shopify Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+/* ------------------------------------------------------------------
+   BHS Qatar: Shopify platform presentation, 14 Dec 2026.
+   Built on the Lush Qatar training deck system (2026-09-07):
+   screen-shared over Google Meet, then printed to an A4 landscape PDF.
+   Single theme, every colour painted explicitly.
+   Type floor: nothing below 14px, body copy at 16px; greys no
+   fainter than #555.
+   ------------------------------------------------------------------ */
+:root{
+  --paper:#ffffff;
+  --panel:#f2f2f2;
+  --ink:#111111;
+  --ink-soft:#3d3d3d;
+  --ink-faint:#555555;
+  --rule:#d6d6d6;
+  --accent:#111111;
+  --accent-soft:#ffffff;
+  --good:#111111;
+  --alert:#111111;
+
+  --rail-h:56px;
+  --pad:clamp(24px,4.4vw,72px);
+  --board-max:1180px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- top rail ---------- */
+.rail{
+  position:sticky; top:0; z-index:50;
+  display:flex; align-items:center; gap:14px;
+  padding:0 clamp(16px,3vw,32px); height:var(--rail-h);
+  background:var(--ink); color:var(--panel);
+  overflow-x:auto; scrollbar-width:none;
+}
+.rail::-webkit-scrollbar{display:none}
+.rail-mark{
+  font-family:"Archivo",sans-serif; font-variation-settings:"wdth" 112,"wght" 800;
+  font-size:14px; letter-spacing:.12em; text-transform:uppercase;
+  white-space:nowrap; color:var(--paper);
+}
+.rail nav{display:flex; gap:2px; align-items:center}
+.rail a{
+  font-family:"IBM Plex Mono",monospace; font-size:14px;
+  color:#cccccc; text-decoration:none;
+  padding:6px 8px; border-radius:2px; white-space:nowrap;
+}
+.rail a:hover,.rail a:focus-visible{color:var(--paper); background:#333333}
+.rail a[aria-current="true"]{color:var(--ink); background:var(--panel)}
+.rail .hint{
+  margin-left:auto; padding-left:18px;
+  font-family:"IBM Plex Mono",monospace; font-size:14px; color:#bbbbbb; white-space:nowrap;
+}
+
+/* ---------- boards ---------- */
+.board{
+  scroll-margin-top:var(--rail-h);
+  padding:clamp(40px,5.5vw,76px) var(--pad) clamp(48px,6vw,84px);
+  border-bottom:1px solid var(--rule); background:var(--paper);
+}
+.board.tinted{background:var(--panel)}
+.board > .inner{max-width:var(--board-max); margin:0 auto}
+
+.eyebrow{
+  display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;
+  font-family:"IBM Plex Mono",monospace; font-size:14px;
+  letter-spacing:.11em; text-transform:uppercase; color:var(--accent);
+  margin-bottom:20px;
+}
+.eyebrow .num{
+  font-weight:600; color:var(--paper); background:var(--accent);
+  padding:3px 9px; border-radius:2px; letter-spacing:.06em;
+}
+.eyebrow .time{color:var(--ink-faint); letter-spacing:.08em}
+
+h1,h2,h3{margin:0; text-wrap:balance; font-family:"Archivo",sans-serif}
+h1{
+  font-variation-settings:"wdth" 118,"wght" 850;
+  font-size:clamp(38px,6.4vw,80px); line-height:.96;
+  letter-spacing:-.02em; text-transform:uppercase;
+}
+h2{
+  font-variation-settings:"wdth" 112,"wght" 800;
+  font-size:clamp(28px,3.5vw,45px); line-height:1.02; letter-spacing:-.015em;
+}
+h3{font-variation-settings:"wdth" 100,"wght" 700; font-size:18px; margin-bottom:6px}
+.lede{
+  font-size:clamp(17px,1.6vw,21px); line-height:1.5;
+  color:var(--ink-soft); max-width:64ch; margin:18px 0 0;
+}
+p{margin:0 0 12px}
+p:last-child{margin-bottom:0}
+
+/* ---------- title board ---------- */
+.title-board{padding-top:clamp(48px,7vw,96px); background:var(--ink); color:var(--paper); border-bottom:none}
+.title-board h1{color:var(--paper)}
+.title-board .eyebrow{color:var(--accent-soft)}
+.title-board .eyebrow .num{background:var(--accent-soft); color:var(--ink)}
+.title-board .eyebrow .time{color:#cccccc}
+.title-board .lede{color:#dddddd}
+.title-meta{
+  display:flex; flex-wrap:wrap; gap:10px 40px;
+  margin-top:32px; padding-top:24px; border-top:1px solid #3a3a3a;
+  font-family:"IBM Plex Mono",monospace; font-size:15px; color:#cccccc;
+}
+.title-meta b{color:var(--paper); font-weight:500}
+
+/* ---------- stat strip ---------- */
+.stats{
+  display:grid; gap:1px; margin-top:36px;
+  grid-template-columns:repeat(auto-fit,minmax(158px,1fr));
+  background:var(--rule); border:1px solid var(--rule);
+}
+.stat{background:var(--paper); padding:18px 20px}
+.tinted .stat{background:var(--panel)}
+.stat .k{
+  font-family:"Archivo",sans-serif; font-variation-settings:"wdth" 105,"wght" 800;
+  font-size:clamp(30px,3.4vw,42px); line-height:1; letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums; color:var(--accent);
+}
+.stat .k small{font-size:.52em; font-variation-settings:"wdth" 100,"wght" 600; color:var(--ink-soft)}
+.stat .l{
+  margin-top:8px; font-family:"IBM Plex Mono",monospace; font-size:14px;
+  letter-spacing:.05em; text-transform:uppercase; color:var(--ink-faint); line-height:1.4;
+}
+
+/* ---------- callout: one loud object per board ---------- */
+.flag{
+  margin-top:32px; padding:26px 30px; background:var(--paper);
+  border-left:5px solid var(--accent); box-shadow:0 1px 3px rgba(0,0,0,.08);
+}
+.flag .tag{
+  font-family:"IBM Plex Mono",monospace; font-size:14px; letter-spacing:.11em;
+  text-transform:uppercase; color:var(--accent); font-weight:600; display:block; margin-bottom:8px;
+}
+.flag .big{
+  font-family:"Archivo",sans-serif; font-variation-settings:"wdth" 112,"wght" 800;
+  font-size:clamp(22px,2.7vw,32px); line-height:1.1; letter-spacing:-.015em; margin-bottom:10px;
+}
+.flag p{color:var(--ink-soft); max-width:72ch; font-size:16.5px}
+.flag.is-alert{border-left-color:var(--alert)}
+.flag.is-alert .tag{color:var(--alert)}
+.flag.is-good{border-left-color:var(--good)}
+.flag.is-good .tag{color:var(--good)}
+
+/* ---------- step list ---------- */
+ol.steps{list-style:none; margin:28px 0 0; padding:0; counter-reset:s}
+ol.steps li{counter-increment:s; position:relative; padding:14px 0 14px 54px; border-top:1px solid var(--rule)}
+ol.steps li:last-child{border-bottom:1px solid var(--rule)}
+ol.steps li::before{
+  content:counter(s,decimal-leading-zero); position:absolute; left:0; top:16px;
+  font-family:"IBM Plex Mono",monospace; font-size:14px; color:var(--accent); font-weight:600;
+}
+ol.steps p{color:var(--ink-soft); font-size:16px; max-width:72ch}
+ol.steps .who{float:right; font-family:"IBM Plex Mono",monospace; font-size:14px; color:var(--ink-faint); margin-left:20px}
+
+/* ---------- agenda ---------- */
+.agenda{display:grid; gap:1px; margin-top:34px; background:var(--rule); border:1px solid var(--rule)}
+.agenda .row{display:grid; grid-template-columns:118px 1fr auto; gap:20px; align-items:baseline; background:var(--paper); padding:16px 22px}
+.agenda .t{font-family:"IBM Plex Mono",monospace; font-size:16px; font-weight:600; color:var(--accent); font-variant-numeric:tabular-nums}
+.agenda .n{font-family:"Archivo",sans-serif; font-variation-settings:"wdth" 105,"wght" 700; font-size:19px}
+.agenda .n span{display:block; font-family:"IBM Plex Sans",sans-serif; font-variation-settings:normal; font-weight:400; font-size:16px; color:var(--ink-soft); margin-top:3px}
+.agenda .d{font-family:"IBM Plex Mono",monospace; font-size:14px; color:var(--ink-faint); white-space:nowrap}
+
+/* ---------- columns ---------- */
+.cols{display:grid; gap:clamp(26px,3.4vw,54px); margin-top:34px; grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.cols.three{grid-template-columns:repeat(3,1fr); gap:clamp(18px,2.2vw,32px)}
+
+/* ---------- definition rows ---------- */
+.defs .d{padding:13px 0; border-top:1px solid var(--rule)}
+.defs .d:last-child{border-bottom:1px solid var(--rule)}
+.defs .d p{color:var(--ink-soft); font-size:16px; margin:0}
+.defs .d b{color:var(--ink)}
+.colhead{font-family:"Archivo",sans-serif; font-variation-settings:"wdth" 105,"wght" 750; font-size:19px; margin:0 0 10px}
+
+/* ---------- option cards ---------- */
+.opt{background:var(--paper); border:1px solid var(--rule); border-top:4px solid var(--accent); padding:20px 22px}
+.tinted .opt{background:var(--paper)}
+.opt .lab{font-family:"IBM Plex Mono",monospace; font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:600; display:block; margin-bottom:6px}
+.opt p{color:var(--ink-soft); font-size:16px}
+.opt .fit{margin-top:12px; padding-top:10px; border-top:1px solid var(--rule); font-size:15px; color:var(--ink)}
+.opt.is-start{border-top-width:7px}
+.opt.is-start .lab{color:var(--good)}
+
+/* ---------- table ---------- */
+table{border-collapse:collapse; width:100%; margin-top:30px; font-size:16px}
+th{
+  text-align:left; font-family:"IBM Plex Mono",monospace; font-weight:500; font-size:14px;
+  letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint);
+  padding:0 16px 8px 0; border-bottom:1px solid var(--rule);
+}
+td{padding:12px 16px 12px 0; border-bottom:1px solid var(--rule); vertical-align:top}
+td:first-child{font-weight:600; white-space:nowrap}
+td.amt{font-family:"IBM Plex Mono",monospace; font-weight:500; white-space:nowrap; color:var(--accent)}
+td .sub{display:block; color:var(--ink-soft); font-size:15px; font-weight:400; margin-top:2px}
+
+/* ---------- closing ---------- */
+.close-board{background:var(--ink); color:var(--paper); border-bottom:none}
+.close-board h2{color:var(--paper)}
+.close-board .eyebrow{color:var(--accent-soft)}
+.close-board .eyebrow .num{background:var(--accent-soft); color:var(--ink)}
+.close-board .eyebrow .time{color:#cccccc}
+.close-board .lede{color:#dddddd}
+.close-board .asks{display:grid; gap:1px; margin-top:34px; background:#3a3a3a; border:1px solid #3a3a3a}
+.close-board .asks .row{display:grid; grid-template-columns:1fr 190px; gap:18px; background:var(--ink); padding:18px 22px}
+.close-board .asks h3{color:var(--paper)}
+.close-board .asks p{color:#cccccc; font-size:16px; margin:0}
+.close-board .asks .who{font-family:"IBM Plex Mono",monospace; font-size:14px; color:#bbbbbb; text-align:right}
+.close-board .sig{
+  margin-top:38px; padding-top:20px; border-top:1px solid #3a3a3a;
+  font-family:"IBM Plex Mono",monospace; font-size:14px; color:#bbbbbb;
+}
+
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+@media screen and (max-width:820px){
+  .cols.three{grid-template-columns:1fr}
+  .agenda .row{grid-template-columns:1fr; gap:4px}
+  .close-board .asks .row{grid-template-columns:1fr}
+  .close-board .asks .who{text-align:left}
+}
+
+/* ------------------------------------------------------------------
+   PRINT / PDF: one board per A4 landscape sheet.
+   ------------------------------------------------------------------ */
+@page{ size:A4 landscape; margin:0 }
+@media print{
+  html{scroll-behavior:auto}
+  html,body{background:#fff}
+  *{-webkit-print-color-adjust:exact !important; print-color-adjust:exact !important}
+  .rail{display:none !important}
+
+  .board{
+    break-after:page; page-break-after:always; border-bottom:none;
+    padding:10mm 14mm; min-height:207mm;
+  }
+  .board:last-of-type{break-after:auto; page-break-after:auto}
+  .flag,.stat,.agenda .row,.defs .d,ol.steps li,.opt,tr,.asks .row{break-inside:avoid; page-break-inside:avoid}
+  .title-board{display:flex; align-items:center}
+  .title-board .inner{width:100%}
+
+  h1{font-size:64px}
+  h2{font-size:28px; line-height:1.04}
+  h3{font-size:16px; margin-bottom:3px}
+  .colhead{font-size:17px; margin-bottom:6px}
+  .flag .big{font-size:20px; margin-bottom:6px}
+  .stat .k{font-size:28px}
+  .eyebrow{margin-bottom:10px}
+  .lede{font-size:16px; margin-top:10px; line-height:1.43}
+  .flag p,.opt p,ol.steps p,.defs .d p,.agenda .n span,.close-board .asks p{font-size:14.5px; line-height:1.4}
+  .opt .fit,td .sub{font-size:14px}
+  table{font-size:15px}
+  .title-meta{font-size:14px; margin-top:18px; padding-top:12px}
+
+  p{margin-bottom:6px}
+  .stats,.agenda,.cols,ol.steps,table{margin-top:16px}
+  .flag{margin-top:14px; padding:11px 16px; box-shadow:none; border-left-width:4px}
+  .stat{padding:11px 14px}
+  .agenda .row{padding:10px 15px}
+  ol.steps li{padding:8px 0 8px 47px}
+  ol.steps li::before{top:9px}
+  .defs .d{padding:8px 0}
+  .opt{padding:13px 16px}
+  .opt .fit{margin-top:8px; padding-top:7px}
+  td{padding:7px 16px 7px 0}
+  .close-board .asks{margin-top:16px}
+  .close-board .asks .row{padding:11px 16px}
+  .close-board .sig{margin-top:16px; padding-top:11px}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<div class="rail">
+  <span class="rail-mark">BHS Qatar &middot; Shopify</span>
+  <nav id="rail-nav">
+    <a href="#b0">Start</a>
+    <a href="#b1">Plan</a>
+    <a href="#b2">Today</a>
+    <a href="#b3">Shopify</a>
+    <a href="#b4">Lush Qatar</a>
+    <a href="#b5">Catalog</a>
+    <a href="#b6">Stock</a>
+    <a href="#b7">Payments</a>
+    <a href="#b8">Delivery</a>
+    <a href="#b9">Daily</a>
+    <a href="#b10">Costs</a>
+    <a href="#b11">Launch</a>
+    <a href="#b12">Next</a>
+  </nav>
+  <span class="hint">&larr; &rarr; to move</span>
+</div>
+
+<!-- ============================================================ 00 -->
+<section class="board title-board" id="b0">
+  <div class="inner">
+    <div class="eyebrow"><span class="num">00</span><span>Platform presentation</span><span class="time">Monday 14 December &middot; 15:00&ndash;16:00 Doha</span></div>
+    <h1>BHS Qatar online,<br>on Shopify</h1>
+    <p class="lede">What it would take to open a BHS Qatar web store: how Shopify works, how a sister store in the group already runs on it, and the decisions that shape a department store online.</p>
+    <div class="title-meta">
+      <span><b>For</b> Al Mana Fashion Group</span>
+      <span><b>Presented by</b> Bassam Mardini, DotAim</span>
+      <span><b>Reference store</b> lush.qa</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 01 -->
+<section class="board" id="b1">
+  <div class="inner">
+    <div class="eyebrow"><span class="num">01</span><span>The plan</span><span class="time">60 minutes</span></div>
+    <h2>What we will cover</h2>
+    <p class="lede">A short look at the platform, a live tour of a working Al Mana store, then the questions that matter for BHS. Please interrupt at any point.</p>
+    <div class="agenda">
+      <div class="row"><span class="t">15:00</span><span class="n">BHS Qatar today<span>What we found, and a few questions for you</span></span><span class="d">5 min</span></div>
+      <div class="row"><span class="t">15:05</span><span class="n">Shopify in one view<span>What it is, and what Al Mana owns</span></span><span class="d">5 min</span></div>
+      <div class="row"><span class="t">15:10</span><span class="n">Lush Qatar, live<span>The storefront and the admin your team would use</span></span><span class="d">12 min</span></div>
+      <div class="row"><span class="t">15:22</span><span class="n">What BHS needs<span>Catalog, stock, payments and delivery</span></span><span class="d">15 min</span></div>
+      <div class="row"><span class="t">15:37</span><span class="n">Running it, costs and launch<span>Day to day, Shopify charges, the path to go live</span></span><span class="d">8 min</span></div>
+      <div class="row"><span class="t">15:45</span><span class="n">Discussion and next steps<span>Your questions, and what happens after today</span></span><span class="d">15 min</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 02 -->
+<section class="board tinted" id="b2">
+  <div class="inner">
+    <div class="eyebrow"><span class="num">02</span><span>Starting point</span><span class="time">15:00 &middot; 5 min</span></div>
+    <h2>BHS Qatar today</h2>
+    <p class="lede">From public channels only. Both social accounts have been quiet since March 2025, so this may well be out of date: please correct us.</p>
+    <div class="cols">
+      <div>
+        <p class="colhead">What we found</p>
+        <div class="defs">
+          <div class="d"><p><b>A department store, not a single label,</b> going by past posts: kids, women, men, nightwear, bedding and tableware, from several brands.</p></div>
+          <div class="d"><p><b>Landmark Mall</b> is the branch named on Instagram.</p></div>
+          <div class="d"><p><b>Home delivery and WhatsApp</b> are mentioned in the Instagram bio. We do not know if either is still in use.</p></div>
+          <div class="d"><p><b>No web store</b> today, and the last social posts date from 16 March 2025.</p></div>
+        </div>
+      </div>
+      <div>
+        <p class="colhead">What we would like to ask</p>
+        <div class="defs">
+          <div class="d"><p><b>Who would run the store</b> day to day, and who decides on it?</p></div>
+          <div class="d"><p><b>Which departments and brands</b> are in the store today, and roughly how many products would go online?</p></div>
+          <div class="d"><p><b>What system runs the tills</b> and stock at the branch today?</p></div>
+          <div class="d"><p><b>Do you take orders outside the branch today,</b> and if so, who delivers them?</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 03 -->
+<section class="board" id="b3">
+  <div class="inner">
+    <div class="eyebrow"><span class="num">03</span><span>The platform</span><span class="time">15:05 &middot; 5 min</span></div>
+    <h2>Shopify in one view</h2>
+    <p class="lede">A complete online store as a monthly service. Nothing to host, patch or keep running, and the store belongs to Al Mana from the first day.</p>
+    <div class="cols">
+      <div class="defs">
+        <div class="d"><p><b>Hosted by Shopify.</b> Shopify runs the servers, the software updates and the checkout, so there is no web server for your IT team to look after.</p></div>
+        <div class="d"><p><b>Set up in Al Mana&rsquo;s name.</b> The account, the data and the domain belong to Al Mana, and Shopify bills Al Mana directly, as with Lush Qatar.</p></div>
+        <div class="d"><p><b>English and Arabic,</b> with the Arabic storefront reading right to left.</p></div>
+      </div>
+      <div class="defs">
+        <div class="d"><p><b>Works on phones and computers,</b> with the same store adapting to the screen.</p></div>
+        <div class="d"><p><b>One admin for everything:</b> products, orders, customers, discounts, content and reports.</p></div>
+        <div class="d"><p><b>An app store for extras</b> such as WhatsApp messaging, reviews or loyalty. Most are paid monthly and are added only when needed.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 04 -->
+<section class="board tinted" id="b4">
+  <div class="inner">
+    <div class="eyebrow"><span class="num">04</span><span>The reference store</span><span class="time">15:10 &middot; 12 min, live</span></div>
+    <h2>Lush Qatar already runs on it</h2>
+    <p class="lede">Same group, same city. DotAim moved lush.qa from WordPress to Shopify this year, and the store team now runs it themselves.</p>
+    <div class="stats">
+      <div class="stat"><div class="k">27 Aug</div><div class="l">Live and trading since 2026</div></div>
+      <div class="stat"><div class="k">537<small>/538</small></div><div class="l">Products moved across</div></div>
+      <div class="stat"><div class="k">3,100+</div><div class="l">Customer records kept</div></div>
+      <div class="stat"><div class="k">2</div><div class="l">Languages, English and Arabic</div></div>
+    </div>
+    <div class="flag">
+      <span class="tag">Live demo</span>
+      <div class="big">We will open lush.qa now</div>
+      <p>The storefront in both languages, then the admin: a product, a collection, the theme editor and the reports. This is the same screen the BHS team would work in.</p>
+      <p>DotAim also built the Lush stores in Saudi Arabia and Lebanon on Shopify.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 05 -->
+<section class="board" id="b5">
+  <div class="inner">
+    <div class="eyebrow"><span class="num">05</span><span>What BHS needs</span><span class="time">15:22 &middot; catalog</span></div>
+    <h2>A department store catalog</h2>
+    <p class="lede">This is where BHS differs most from Lush: many brands, many departments, and sizes and colours on almost everything.</p>
+    <div class="cols">
+      <div class="defs">
+        <div class="d"><p><b>Brands.</b> Each product carries its brand, so customers can shop all of Peri Home or all of OVS in one click.</p></div>
+        <div class="d"><p><b>Departments.</b> Kids, Women, Men, Home. Collections can fill themselves by rule, as long as products are labelled consistently.</p></div>
+        <div class="d"><p><b>Sizes and colours.</b> One product, many options, each with its own price, barcode and stock.</p></div>
+      </div>
+      <div class="defs">
+        <div class="d"><p><b>Filters.</b> Narrow a department by brand, size, colour or price, as customers expect from a department store.</p></div>
+        <div class="d"><p><b>Size guides</b> per brand or department, where the brands provide them.</p></div>
+        <div class="d"><p><b>English and Arabic</b> for products and menus. Arabic product text has to come from somewhere, which is part of the data question below.</p></div>
+      </div>
+    </div>
+    <div class="flag">
+      <span class="tag">The real work</span>
+      <div class="big">Product data and photos</div>
+      <p>Names, descriptions, sizes, barcodes and photos, in English and Arabic. What already exists in your stock system decides most of the effort and the timeline, so this is the first thing to look at together.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 06 -->
+<section class="board tinted" id="b6">
+  <div class="inner">
+    <div class="eyebrow"><span class="num">06</span><span>What BHS needs</span><span class="time">15:22 &middot; stock</span></div>
+    <h2>Stock between branch and web</h2>
+    <p class="lede">The decision with the most effect on daily operations. Three ways to do it, and a store can start with the first and move later.</p>
+    <div class="cols three">
+      <div class="opt is-start">
+        <span class="lab">A &middot; Separate online stock</span>
+        <p>Stock for the web store is set aside and counted in Shopify on its own. The branch keeps its own system unchanged.</p>
+        <div class="fit">Fastest to launch. How Lush Qatar works today.</div>
+      </div>
+      <div class="opt">
+        <span class="lab">B &middot; Connect your current system</span>
+        <p>Stock and prices flow from your existing till and stock system into Shopify, and web orders flow back.</p>
+        <div class="fit">One stock figure, no double entry. Whether it is possible, and the effort, depend on your system.</div>
+      </div>
+      <div class="opt">
+        <span class="lab">C &middot; Shopify in the branch too</span>
+        <p>Shopify&rsquo;s own point of sale at the till, so branch and web share one stock count natively.</p>
+        <div class="fit">Most unified, biggest change to the branch. Card payments at the till in Qatar would need checking.</div>
+      </div>
+    </div>
+    <div class="flag is-alert">
+      <span class="tag">Learned on Lush Qatar</span>
+      <div class="big">Who owns the online stock?</div>
+      <p>Branch managers measured on branch targets will hold stock back from the web. Decide early whose target an online sale counts toward. Lush Qatar also lists some products online as &ldquo;only in stores&rdquo;: visible and searchable, but bought in the branch.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 07 -->
+<section class="board" id="b7">
+  <div class="inner">
+    <div class="eyebrow"><span class="num">07</span><span>What BHS needs</span><span class="time">15:22 &middot; payments</span></div>
+    <h2>Taking payment in Qatar</h2>
+    <p class="lede">Shopify&rsquo;s own card processing is not offered in Qatar, so cards go through a payment provider such as a local bank. That is normal for the region, but it often sets the timeline.</p>
+    <ol class="steps">
+      <li><h3>Cash on delivery, from day one</h3><p>Needs no bank, so it can be ready when the store opens. Lush Qatar launched this way.</p></li>
+      <li><h3>Cards through a payment provider</h3><p>Usually a bank gateway that connects to Shopify. Which banks offer a Shopify connection, and on what terms, is for the bank to confirm. Lush Qatar is in this process now.</p></li>
+      <li><h3>Apple Pay and Google Pay</h3><p>Only if the chosen gateway supports them, so worth asking about at the start.</p></li>
+    </ol>
+    <div class="flag is-alert">
+      <span class="tag">Start this first</span>
+      <div class="big">The bank application can be the longest step</div>
+      <p>Onboarding involves agreements, paperwork and checks, and it runs on the bank&rsquo;s schedule, not ours. It sits with your Finance team and is best started early, alongside the build rather than after it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 08 -->
+<section class="board tinted" id="b8">
+  <div class="inner">
+    <div class="eyebrow"><span class="num">08</span><span>What BHS needs</span><span class="time">15:22 &middot; delivery</span></div>
+    <h2>Delivery and staying in touch</h2>
+    <p class="lede">How BHS delivers today is one of the questions for scoping. These are the options Shopify gives you.</p>
+    <div class="cols">
+      <div>
+        <p class="colhead">Getting it to the customer</p>
+        <div class="defs">
+          <div class="d"><p><b>Delivery rates</b> for Qatar, with free delivery above an amount you choose. Lush Qatar: free over QAR 300, QAR 20 below.</p></div>
+          <div class="d"><p><b>Your own drivers or a courier.</b> Lush Qatar delivers with Al Mana&rsquo;s own trucks.</p></div>
+          <div class="d"><p><b>Pick up in the branch</b> as an option at checkout.</p></div>
+        </div>
+      </div>
+      <div>
+        <p class="colhead">Keeping the customer informed</p>
+        <div class="defs">
+          <div class="d"><p><b>Order and delivery emails</b> sent automatically, set up in English and Arabic.</p></div>
+          <div class="d"><p><b>WhatsApp</b> order updates through a paid app, subject to WhatsApp&rsquo;s own business approval.</p></div>
+          <div class="d"><p><b>Newsletters and discount codes</b> from the same admin, to the customers who opted in.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 09 -->
+<section class="board" id="b9">
+  <div class="inner">
+    <div class="eyebrow"><span class="num">09</span><span>Running it</span><span class="time">15:37</span></div>
+    <h2>What the team does each day</h2>
+    <p class="lede">Day-to-day work happens in the admin, without code. The Lush Qatar team was trained in one session on their own store and has run it since.</p>
+    <ol class="steps">
+      <li><h3>Check new orders</h3><p>One list, filtered by what still needs doing.</p></li>
+      <li><h3>Pack, hand to the driver, mark fulfilled</h3><p>Marking it fulfilled sends the customer their delivery update.</p></li>
+      <li><h3>Keep stock right</h3><p>Adjust counts, add new arrivals, and let sold-out items show as sold out on their own.</p></li>
+      <li><h3>Change what the homepage shows</h3><p>Banners, featured brands and seasonal campaigns, edited visually with a preview.</p></li>
+      <li><h3>Read the numbers</h3><p>Sales, visitors, conversion and best sellers, built into Shopify with nothing to install.</p></li>
+    </ol>
+    <div class="flag">
+      <span class="tag">Access</span>
+      <div class="big">Access is set per person</div>
+      <p>Staff can be given access to orders and products without payments or settings. The number of staff accounts depends on the plan.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 10 -->
+<section class="board tinted" id="b10">
+  <div class="inner">
+    <div class="eyebrow"><span class="num">10</span><span>Costs</span><span class="time">15:37 &middot; Shopify side</span></div>
+    <h2>What Shopify charges</h2>
+    <p class="lede">Billed by Shopify directly to Al Mana. Prices as listed on shopify.com on 14 December 2026, in US dollars; Shopify sets and can change them, and confirms the price at sign-up.</p>
+    <table>
+      <thead><tr><th>Plan</th><th>Paid yearly</th><th>Paid monthly</th><th>Fee on 3rd-party payments</th><th>Staff accounts</th></tr></thead>
+      <tbody>
+        <tr><td>Basic</td><td class="amt">$24 / mo</td><td class="amt">$27 / mo</td><td>2%</td><td></td></tr>
+        <tr><td>Grow <span class="sub">Lush Qatar&rsquo;s plan</span></td><td class="amt">$65 / mo</td><td class="amt">$72 / mo</td><td>1%</td><td>Up to 5</td></tr>
+        <tr><td>Advanced</td><td class="amt">$359 / mo</td><td class="amt">$399 / mo</td><td>0.6%</td><td>Up to 15</td></tr>
+        <tr><td>Plus</td><td class="amt">from $2,300 / mo</td><td class="amt">&nbsp;</td><td>0.2%</td><td>Unlimited</td></tr>
+      </tbody>
+    </table>
+    <div class="cols">
+      <div class="defs">
+        <div class="d"><p><b>Payment provider fees</b> are separate, agreed directly with the bank or provider.</p></div>
+        <div class="d"><p><b>Theme:</b> a one-time purchase for a premium design. <b>Apps:</b> monthly, only for what is used.</p></div>
+      </div>
+      <div class="defs">
+        <div class="d"><p><b>Domain:</b> a yearly registration in Al Mana&rsquo;s name.</p></div>
+        <div class="d"><p><b>DotAim&rsquo;s fee</b> follows in a written proposal once the store is scoped.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 11 -->
+<section class="board" id="b11">
+  <div class="inner">
+    <div class="eyebrow"><span class="num">11</span><span>The path to launch</span><span class="time">15:37</span></div>
+    <h2>From today to a live store</h2>
+    <p class="lede">The usual sequence. The build and the bank run side by side, and the pace is mostly set by product data and the bank. Dates come with the proposal, once scope is known.</p>
+    <ol class="steps">
+      <li><span class="who">Management &middot; DotAim</span><h3>Scope</h3><p>Catalog size, stock approach, who runs the store, and a launch window.</p></li>
+      <li><span class="who">Finance</span><h3>Bank gateway application</h3><p>Started early and run in parallel with everything below.</p></li>
+      <li><span class="who">DotAim</span><h3>Store set-up and design</h3><p>Account in Al Mana&rsquo;s name, theme, both languages, menus by department.</p></li>
+      <li><span class="who">Merchandising &middot; DotAim</span><h3>Catalog loaded</h3><p>Products, brands, sizes and photos, imported in bulk where your data allows it.</p></li>
+      <li><span class="who">Store &amp; delivery &middot; DotAim</span><h3>Delivery, notifications, test orders</h3><p>Rates, pickup, emails in both languages, and real orders placed end to end.</p></li>
+      <li><span class="who">DotAim</span><h3>Training and launch</h3><p>The team trained on their own store, then the domain switched on.</p></li>
+    </ol>
+    <div class="flag is-good">
+      <span class="tag">Worth doing this week</span>
+      <div class="big">bhs.qa and bhsqatar.com both appear unregistered</div>
+      <p>Neither name showed a registration when we checked today. Since October 2026, .qa names require a Qatar commercial registration or a trademark covering Qatar. Worth registering early, in Al Mana&rsquo;s name.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 12 -->
+<section class="board close-board" id="b12">
+  <div class="inner">
+    <div class="eyebrow"><span class="num">12</span><span>Next steps</span><span class="time">15:45 &middot; 15 min</span></div>
+    <h2>Over to you</h2>
+    <p class="lede">Questions on anything we covered, or anything we did not. If you would like to go ahead, these are the next steps.</p>
+    <div class="asks">
+      <div class="row"><div><h3>A scoping session</h3><p>With whoever will run the store: catalog, departments, stock approach and timing.</p></div><span class="who">Management &middot; DotAim</span></div>
+      <div class="row"><div><h3>A sample of product data</h3><p>An export of a few hundred products from the current stock system, so we can judge what is ready to load.</p></div><span class="who">IT &middot; Merchandising</span></div>
+      <div class="row"><div><h3>Register the domains</h3><p>bhs.qa and bhsqatar.com, in Al Mana&rsquo;s name.</p></div><span class="who">IT</span></div>
+      <div class="row"><div><h3>A written proposal</h3><p>Scope, timeline and DotAim&rsquo;s fee, sent after the scoping session.</p></div><span class="who">DotAim</span></div>
+    </div>
+    <div class="sig">DotAim &middot; bassam.mardini@dotaim.com &middot; Prepared for Al Mana Fashion Group, 14 December 2026. For discussion: scope, timeline and costs are confirmed only in a written proposal.</div>
+  </div>
+</section>
+
+<script>
+(function(){
+  "use strict";
+  var RAIL = 56;
+  var boards = Array.prototype.slice.call(document.querySelectorAll(".board"));
+  var links  = Array.prototype.slice.call(document.querySelectorAll("#rail-nav a"));
+
+  function markCurrent(id){
+    links.forEach(function(a){
+      if (a.getAttribute("href") === "#" + id) { a.setAttribute("aria-current", "true"); }
+      else { a.removeAttribute("aria-current"); }
+    });
+  }
+  markCurrent("b0");
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { markCurrent(e.target.id); } });
+    }, { rootMargin: "-" + RAIL + "px 0px -55% 0px", threshold: 0 });
+    boards.forEach(function(b){ io.observe(b); });
+  }
+
+  function currentIndex(){
+    var best = 0, bestDist = Infinity;
+    boards.forEach(function(b, i){
+      var d = Math.abs(b.getBoundingClientRect().top - RAIL);
+      if (d < bestDist) { bestDist = d; best = i; }
+    });
+    return best;
+  }
+
+  document.addEventListener("keydown", function(e){
+    var t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) { return; }
+    var dir = 0;
+    if (e.key === "ArrowRight" || e.key === "PageDown") { dir = 1; }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { dir = -1; }
+    else { return; }
+    e.preventDefault();
+    var next = Math.max(0, Math.min(boards.length - 1, currentIndex() + dir));
+    boards[next].scrollIntoView({ block: "start" });
+  });
+})();
+</script>
+</body>
+</html>

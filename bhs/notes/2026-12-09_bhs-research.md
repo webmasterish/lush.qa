@@ -15,6 +15,7 @@
 - Listed on almana.com as "British Home Store": https://almana.com/our-fashion-brands/
 - **bhs.com is not the Qatar store.** It is a UK lighting and home-textiles shop priced in GBP, run by "Litecraft Group Ltd trading under Licence and Trademark of BHS International Ltd, Reg No 04933125", built on Magento by Luxinten. A Qatar store would be a separate, new store.
 - Domains: bhs.qa and bhsqatar.com do not resolve, so the domain is an open question. bhsinternational.com is an unrelated US company.
+- 2026-12-14: rechecked. Neither has a WHOIS record (`.com` "No match", `.qa` "No Data Found") or any DNS, so both appear available. Since 22 Oct 2026, second-level `.qa` registration requires a Qatar commercial registration or a trademark covering Qatar, which Al Mana holds. The deck suggests that Al Mana registers both.
 
 ## Qatar presence
 
@@ -22,6 +23,7 @@ Screenshots of all three pages are in `bhs/__/`.
 
 - Instagram: https://www.instagram.com/bhsqatar/ (5,934 followers, 501 posts). Bio: WhatsApp +974 6690 6872, tel 4487 4271, "Home delivery available", Landmark Mall. The bio links to facebook.com/BHSQatar/shop, so there is no web store today.
 - Facebook: https://www.facebook.com/BHSQatar (14K followers, category "Department Store", contact bhs_landmark@almana.com). The latest visible post is from March 2025, so the page is not very active.
+- **Both Instagram and Facebook last posted on 16 March 2025** (confirmed by Bassam 2026-12-14). Treat everything on them (bio, delivery, WhatsApp, brands) as possibly out of date until BHS confirms it.
 - Pinterest: https://www.pinterest.com/bhsqatar
 - **It is a multi-brand department store, not a single-label shop.** The posts feature third-party brands: Brums, Lois, Peanuts, Admas, Ziddy (Disney licence), Peri Home, Sara Miller London, OVS, Piombo, Pre End. Categories cover kids, men's, women's, nightwear, bedding and tableware. For a Shopify store this means a large, varied catalog organized by vendor, sizes and variants across departments, and probably a need to sync stock from their POS/ERP. These are good questions for the call.
 - Branches: Landmark Mall (confirmed by Instagram, and the only one listed there). Unverified: Doha Festival City, Al Mirqab Mall. A 2016 report also listed City Center and Al Mana Towers (C-Ring Road), which may since have closed.

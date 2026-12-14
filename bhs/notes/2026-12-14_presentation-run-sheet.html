@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BHS Qatar presentation: run sheet (internal)</title>
+<style>
+  :root{--ink:#111;--soft:#3d3d3d;--faint:#555;--rule:#d6d6d6;--panel:#f2f2f2}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "IBM Plex Sans","Helvetica Neue",Arial,sans-serif}
+  main{max-width:860px;margin:0 auto;padding:40px 28px 80px}
+  h1{font-size:30px;line-height:1.15;margin:0 0 6px}
+  h2{font-size:21px;margin:40px 0 12px;padding-top:18px;border-top:2px solid var(--ink)}
+  .meta{color:var(--soft);margin:0 0 4px}
+  .tag{display:inline-block;font:600 14px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;padding:5px 8px;margin-bottom:14px}
+  ol,ul{padding-left:24px;margin:8px 0}
+  li{margin:6px 0}
+  .box{background:var(--panel);border-left:4px solid var(--ink);padding:14px 18px;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+  th{text-align:left;font:500 14px "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--rule);padding:6px 12px 6px 0}
+  td{border-bottom:1px solid var(--rule);padding:9px 12px 9px 0;vertical-align:top}
+  td:first-child{font-weight:600;width:34%}
+  code{font:15px "IBM Plex Mono",monospace;background:var(--panel);padding:1px 5px}
+  .say{color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<span class="tag">Internal &middot; not for the client</span>
+<h1>BHS Qatar presentation: run sheet</h1>
+<p class="meta">Mon 14 Dec 2026, 15:00&ndash;16:00 Doha (14:00 Beirut). Meet <code>ifr-kikn-yhr</code>.</p>
+<p class="meta">Attending: Oksana Ammar (GM, has not accepted yet), Sibin Xavier (IT, accepted), Jaya Krishnan (accepted).</p>
+<p class="meta">Present from <code>bhs/deck/bhs-qatar-shopify-2026-12-14.html</code> (arrow keys); the PDF beside it is for sharing afterwards.</p>
+
+<h2>Keep in mind</h2>
+<div class="box">
+  <p><b>They have told us nothing yet.</b> None of the 12-09 questions were answered, and the social accounts have been silent since 16 March 2025. Everything about BHS today is a guess until they confirm it. Board 02 is there to get answers, not to show what we know.</p>
+  <p><b>Promise nothing that depends on them, Shopify, or a bank.</b> No dates, no prices of ours, no &ldquo;this will work with your system&rdquo;. The safe phrasing is: &ldquo;that is one of the things we would confirm in scoping.&rdquo;</p>
+  <p><b>Oksana thinks in operations, not technology.</b> Who does what each day, stock, delivery, cost.</p>
+</div>
+
+<h2>Demo path (board 04, about 12 minutes)</h2>
+<ol>
+  <li>Storefront in English: home page, a collection with filters, a product with variants, the cart drawer.</li>
+  <li>Switch to Arabic: the same pages, right to left.</li>
+  <li>Admin, Orders: the list and one order, to show the daily flow on board 09.</li>
+  <li>Admin, Products: one product, its variants and stock. Then Collections: a smart collection's rules, which is the &ldquo;brands and departments&rdquo; point.</li>
+  <li>Online Store &gt; Customize: change a banner and show the preview. <b>Do not save or publish</b>; it is the live theme.</li>
+  <li>Analytics: the dashboard.</li>
+</ol>
+
+<h2>Likely questions</h2>
+<table>
+  <thead><tr><th>Question</th><th>Answer</th></tr></thead>
+  <tbody>
+    <tr><td>How much will DotAim charge?</td><td>After scoping. A department store with sizes, colours, many brands and possibly a stock sync is a different job from Lush. <b>Do not anchor on the $2,700.</b></td></tr>
+    <tr><td>How long will it take?</td><td>Depends on how ready the product data is and on the bank. Dates come with the proposal. Do not give a week count.</td></tr>
+    <tr><td>Can it connect to our system?</td><td>Often possible, but it depends entirely on the system and whether it can share data. Ask for the system's name and who supports it.</td></tr>
+    <tr><td>Instagram or Facebook shop?</td><td>Shopify can sync its catalog to Meta. Whether Meta's shopping features are available in Qatar is not verified, so it's for scoping.</td></tr>
+    <tr><td>Other Al Mana brands?</td><td>Each brand is usually its own store and plan; Shopify Plus groups several stores under one organisation. No pricing today.</td></tr>
+    <tr><td>Why not Shopify's own payments?</td><td>Not offered in Qatar. A bank or other provider does cards, as for Lush Qatar.</td></tr>
+    <tr><td>What does Shopify cost?</td><td>Board 10, as listed today. Shopify sets the prices and can change them. Leave fee details to Shopify's own pages.</td></tr>
+  </tbody>
+</table>
+
+<h2>Facts behind the deck</h2>
+<table>
+  <tbody>
+    <tr><td>Shopify prices</td><td>From shopify.com on 14 Dec 2026 (screenshots in <code>bhs/__/</code>). Yearly: Basic $24, Grow $65, Advanced $359 a month; monthly $27 / $72 / $399; Plus from $2,300. Fee on 3rd-party payments: 2% / 1% / 0.6% / 0.2%. Staff accounts: Grow up to 5, Advanced up to 15, Plus unlimited. The deck's July figure of ~$54 was out of date.</td></tr>
+    <tr><td>Cash on delivery fee</td><td>Shopify's help center says manual payment methods carry no third-party fee. <b>Left out of the deck on purpose</b>, so we are not the ones promising it.</td></tr>
+    <tr><td>Domains</td><td><code>bhs.qa</code> and <code>bhsqatar.com</code>: no WHOIS record and no DNS on 14 Dec. Since 22 Oct 2026, second-level <code>.qa</code> needs a Qatar CR or a trademark covering Qatar.</td></tr>
+    <tr><td>POS in Qatar</td><td>Shopify's card readers are not sold for Qatar. In-store card payments with Shopify POS would need checking.</td></tr>
+    <tr><td>Lush Qatar figures</td><td>Live since 27 Aug 2026; 537 of 538 products migrated; 3,134 customers in Sept. No sales figures in the deck.</td></tr>
+  </tbody>
+</table>
+
+<h2>After the call</h2>
+<ul>
+  <li>Send the PDF by reply-all on the &ldquo;RE: Online shop&rdquo; thread, with a short recap of what was agreed. Draft after the call.</li>
+  <li>Record answers to the board 02 questions in <code>bhs/notes/</code>.</li>
+</ul>
+</main>
+</body>
+</html>
